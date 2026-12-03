@@ -1,0 +1,57 @@
+Pager usage is off.
+    database    |           postgresql
+----------------+---------------------------------
+ netology_12_01 | 17.12 (Debian 17.12-1.pgdg13+1)
+(1 row)
+
+    table_name
+-------------------
+ branches
+ department_types
+ departments
+ employee_projects
+ employees
+ positions
+ projects
+(7 rows)
+
+    table_name     |               conname               |                                    definition
+-------------------+-------------------------------------+----------------------------------------------------------------------------------
+ branches          | branches_address_check              | CHECK ((btrim(address) <> ''::text))
+ branches          | branches_address_key                | UNIQUE (address)
+ branches          | branches_pkey                       | PRIMARY KEY (branch_id)
+ departments       | departments_branch_id_fkey          | FOREIGN KEY (branch_id) REFERENCES branches(branch_id)
+ departments       | departments_branch_id_name_key      | UNIQUE (branch_id, name)
+ departments       | departments_department_type_id_fkey | FOREIGN KEY (department_type_id) REFERENCES department_types(department_type_id)
+ departments       | departments_name_check              | CHECK ((btrim(name) <> ''::text))
+ departments       | departments_pkey                    | PRIMARY KEY (department_id)
+ department_types  | department_types_name_check         | CHECK ((btrim(name) <> ''::text))
+ department_types  | department_types_name_key           | UNIQUE (name)
+ department_types  | department_types_pkey               | PRIMARY KEY (department_type_id)
+ employee_projects | employee_projects_employee_id_fkey  | FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
+ employee_projects | employee_projects_pkey              | PRIMARY KEY (employee_id, project_id)
+ employee_projects | employee_projects_project_id_fkey   | FOREIGN KEY (project_id) REFERENCES projects(project_id)
+ employees         | employees_department_id_fkey        | FOREIGN KEY (department_id) REFERENCES departments(department_id)
+ employees         | employees_full_name_check           | CHECK ((btrim(full_name) <> ''::text))
+ employees         | employees_pkey                      | PRIMARY KEY (employee_id)
+ employees         | employees_position_id_fkey          | FOREIGN KEY (position_id) REFERENCES positions(position_id)
+ employees         | employees_salary_check              | CHECK ((salary >= (0)::numeric))
+ positions         | positions_name_check                | CHECK ((btrim(name) <> ''::text))
+ positions         | positions_name_key                  | UNIQUE (name)
+ positions         | positions_pkey                      | PRIMARY KEY (position_id)
+ projects          | projects_name_check                 | CHECK ((btrim(name) <> ''::text))
+ projects          | projects_name_key                   | UNIQUE (name)
+ projects          | projects_pkey                       | PRIMARY KEY (project_id)
+(25 rows)
+
+BEGIN
+psql:<stdin>:79: NOTICE:  OK: duplicate assignment rejected
+psql:<stdin>:79: NOTICE:  OK: missing project rejected
+psql:<stdin>:79: NOTICE:  OK: negative salary rejected
+psql:<stdin>:79: NOTICE:  OK: 7 tables, 7 primary keys, 6 foreign keys, many-to-many links
+DO
+ROLLBACK
+ employees | assignments
+-----------+-------------
+         0 |           0
+(1 row)

@@ -1,0 +1,67 @@
+digraph netology {
+  graph [rankdir=LR, bgcolor="#f3f5f8", pad=0.25, nodesep=0.37, ranksep=0.70, fontname="Segoe UI", fontsize=18, label="Модель данных сотрудников и проектов", labelloc=t, dpi=160];
+  node [shape=plain, fontname="Consolas", fontsize=11];
+  edge [dir=both, arrowtail=tee, arrowhead=crowodot, arrowsize=0.65, color="#526580", penwidth=1.3, fontname="Segoe UI", fontsize=9];
+  positions [label=<
+    <TABLE BORDER="1" COLOR="#c6d0dc" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD COLSPAN="3" BGCOLOR="#243953"><FONT COLOR="white"><B>positions</B></FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="position_id" ALIGN="LEFT">position_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="position_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">PK, IDENTITY</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="name" ALIGN="LEFT">name</TD><TD ALIGN="LEFT">text</TD><TD PORT="name_out" ALIGN="LEFT"><FONT COLOR="#344d6c">NOT NULL, UNIQUE</FONT></TD></TR>
+    </TABLE>
+  >];
+  department_types [label=<
+    <TABLE BORDER="1" COLOR="#c6d0dc" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD COLSPAN="3" BGCOLOR="#243953"><FONT COLOR="white"><B>department_types</B></FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="department_type_id" ALIGN="LEFT">department_type_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="department_type_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">PK, IDENTITY</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="name" ALIGN="LEFT">name</TD><TD ALIGN="LEFT">text</TD><TD PORT="name_out" ALIGN="LEFT"><FONT COLOR="#344d6c">NOT NULL, UNIQUE</FONT></TD></TR>
+    </TABLE>
+  >];
+  branches [label=<
+    <TABLE BORDER="1" COLOR="#c6d0dc" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD COLSPAN="3" BGCOLOR="#243953"><FONT COLOR="white"><B>branches</B></FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="branch_id" ALIGN="LEFT">branch_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="branch_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">PK, IDENTITY</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="address" ALIGN="LEFT">address</TD><TD ALIGN="LEFT">text</TD><TD PORT="address_out" ALIGN="LEFT"><FONT COLOR="#344d6c">NOT NULL, UNIQUE</FONT></TD></TR>
+    </TABLE>
+  >];
+  departments [label=<
+    <TABLE BORDER="1" COLOR="#c6d0dc" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD COLSPAN="3" BGCOLOR="#243953"><FONT COLOR="white"><B>departments</B></FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="department_id" ALIGN="LEFT">department_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="department_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">PK, IDENTITY</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="name" ALIGN="LEFT">name</TD><TD ALIGN="LEFT">text</TD><TD PORT="name_out" ALIGN="LEFT"><FONT COLOR="#344d6c">NOT NULL</FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="department_type_id" ALIGN="LEFT">department_type_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="department_type_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">FK, NOT NULL</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="branch_id" ALIGN="LEFT">branch_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="branch_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">FK, NOT NULL</FONT></TD></TR>
+      <TR><TD COLSPAN="3" ALIGN="LEFT"><FONT COLOR="#344d6c">UNIQUE (branch_id, name)</FONT></TD></TR>
+    </TABLE>
+  >];
+  employees [label=<
+    <TABLE BORDER="1" COLOR="#c6d0dc" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD COLSPAN="3" BGCOLOR="#243953"><FONT COLOR="white"><B>employees</B></FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="employee_id" ALIGN="LEFT">employee_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="employee_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">PK, IDENTITY</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="full_name" ALIGN="LEFT">full_name</TD><TD ALIGN="LEFT">text</TD><TD PORT="full_name_out" ALIGN="LEFT"><FONT COLOR="#344d6c">NOT NULL</FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="salary" ALIGN="LEFT">salary</TD><TD ALIGN="LEFT">numeric(12,2)</TD><TD PORT="salary_out" ALIGN="LEFT"><FONT COLOR="#344d6c">NOT NULL</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="hire_date" ALIGN="LEFT">hire_date</TD><TD ALIGN="LEFT">date</TD><TD PORT="hire_date_out" ALIGN="LEFT"><FONT COLOR="#344d6c">NOT NULL</FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="position_id" ALIGN="LEFT">position_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="position_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">FK, NOT NULL</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="department_id" ALIGN="LEFT">department_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="department_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">FK, NOT NULL</FONT></TD></TR>
+    </TABLE>
+  >];
+  projects [label=<
+    <TABLE BORDER="1" COLOR="#c6d0dc" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD COLSPAN="3" BGCOLOR="#243953"><FONT COLOR="white"><B>projects</B></FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="project_id" ALIGN="LEFT">project_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="project_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">PK, IDENTITY</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="name" ALIGN="LEFT">name</TD><TD ALIGN="LEFT">text</TD><TD PORT="name_out" ALIGN="LEFT"><FONT COLOR="#344d6c">NOT NULL, UNIQUE</FONT></TD></TR>
+    </TABLE>
+  >];
+  employee_projects [label=<
+    <TABLE BORDER="1" COLOR="#c6d0dc" BGCOLOR="white" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD COLSPAN="3" BGCOLOR="#243953"><FONT COLOR="white"><B>employee_projects</B></FONT></TD></TR>
+      <TR BGCOLOR="#ffffff"><TD PORT="employee_id" ALIGN="LEFT">employee_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="employee_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">PK, FK</FONT></TD></TR>
+      <TR BGCOLOR="#eef2f7"><TD PORT="project_id" ALIGN="LEFT">project_id</TD><TD ALIGN="LEFT">integer</TD><TD PORT="project_id_out" ALIGN="LEFT"><FONT COLOR="#344d6c">PK, FK</FONT></TD></TR>
+    </TABLE>
+  >];
+  department_types:department_type_id_out:e -> departments:department_type_id:w [taillabel="1", headlabel="0..N", labeldistance=1.8];
+  branches:branch_id_out:e -> departments:branch_id:w [taillabel="1", headlabel="0..N", labeldistance=1.8];
+  departments:department_id_out:e -> employees:department_id:w [taillabel="1", headlabel="0..N", labeldistance=1.8];
+  positions:position_id_out:e -> employees:position_id:w [taillabel="1", headlabel="0..N", labeldistance=1.8];
+  employees:employee_id_out:e -> employee_projects:employee_id:w [taillabel="1", headlabel="0..N", labeldistance=1.8];
+  projects:project_id_out:e -> employee_projects:project_id:w [taillabel="1", headlabel="0..N", labeldistance=1.8];
+}
